@@ -1,12 +1,15 @@
 from fastapi import FastAPI
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from fastapi.middleware.cors import CORSMiddleware
 import uvicorn
 import json
 
-app = FastAPI()
 
+
+app = FastAPI()
+app.mount("/static", StaticFiles(directory="static"), name="static")
 
 app.add_middleware(
     CORSMiddleware,
@@ -43,7 +46,7 @@ def startup():
 
 @app.get("/")
 def main():
-    return FileResponse("consoledb/console.html")
+    return FileResponse("console.html")
 
 @app.get("/list")
 def list_data():
